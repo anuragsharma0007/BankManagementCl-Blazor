@@ -103,16 +103,19 @@ BlazorBank/
 ## 📷 Screenshots
 
 ### Dashboard
-![Dashboard](BlazorBank/Screenshots/dashboard.png)
+![Dashboard](BlazorBank/Screenshots/Dashboard.png.png)
 
 ### Accounts Page
-![Accounts Page](BlazorBank/Screenshots/accounts.png)
+![Accounts Page](BlazorBank/Screenshots/AllAcc.png.png)
 
 ### Create Account Page
-![Create Account Page](BlazorBank/Screenshots/create-account.png)
+![Create Account Page](BlazorBank/Screenshots/CreateAcc.png.png)
 
 ### Interest Calculator
-![Interest Calculator](BlazorBank/Screenshots/interest.png)
+![Interest Calculator](BlazorBank/Screenshots/interest.png.png)
+
+### Banking Policy
+![Banking Policy](BlazorBank/Screenshots/BankingPolicy.png.png)
 
 ---
 
