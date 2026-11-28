@@ -1,0 +1,38 @@
+@page "/accounts"
+@rendermode InteractiveServer
+@inject BankService Bank
+
+<PageTitle>Accounts</PageTitle>
+
+<h1>All Accounts</h1>
+
+@if (!Bank.GetAll().Any())
+{
+    <p>No accounts yet. <a href="create-account">Create the first account</a>.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Account No</th>
+                <th>Customer</th>
+                <th>Account Type</th>
+                <th>Balance</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Bank.GetAll())
+            {
+                <tr>
+                    <td>@a.AccountNumber</td>
+                    <td>@a.Customer.Name</td>
+                    <td>@a.AccountType</td>
+                    <td>@Fmt.Money(a.Balance)</td>
+                    <td><a href="accounts/@a.AccountNumber">View details</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

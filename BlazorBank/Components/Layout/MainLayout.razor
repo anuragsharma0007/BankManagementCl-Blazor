@@ -1,0 +1,16 @@
+@inherits LayoutComponentBase
+
+<div class="topbar">
+    <div class="brand"><span class="brand-mark">B</span> BlazorBank</div>
+    <nav class="nav">
+        <NavLink href="" Match="NavLinkMatch.All">Dashboard</NavLink>
+        <NavLink href="accounts">Accounts</NavLink>
+        <NavLink href="create-account">Create Account</NavLink>
+        <NavLink href="interest">Interest</NavLink>
+        <NavLink href="policy">Banking Policy</NavLink>
+    </nav>
+</div>
+
+<main class="container">
+    @Body
+</main>

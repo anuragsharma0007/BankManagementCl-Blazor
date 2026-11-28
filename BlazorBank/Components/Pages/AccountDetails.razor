@@ -1,0 +1,95 @@
+@page "/accounts/{AccNo}"
+@rendermode InteractiveServer
+@inject BankService Bank
+
+<PageTitle>Account Details</PageTitle>
+
+@if (account == null)
+{
+    <h1>Account not found</h1>
+    <p><a href="accounts">Back to accounts</a></p>
+}
+else
+{
+    <h1>Account @account.AccountNumber</h1>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Customer Details</h3>
+            <p><b>Name:</b> @account.Customer.Name</p>
+            <p><b>Email:</b> @account.Customer.Email</p>
+            <p><b>Phone:</b> @account.Customer.Phone</p>
+            <p><b>Address:</b> @account.Customer.Address</p>
+        </div>
+
+        <div class="card">
+            <h3>Account Details</h3>
+            <p><b>Account Type:</b> @account.AccountType</p>
+            <p><b>Balance:</b> <span class="big">@Fmt.Money(account.Balance)</span></p>
+            <p><b>Minimum Balance:</b> @Fmt.Money(account.MinimumBalance)</p>
+            <p><b>Service Charge:</b> @Fmt.Money(account.ServiceCharge)</p>
+            <p><b>Opened On:</b> @account.OpenedOn.ToString("dd MMM yyyy")</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Interest</h3>
+        <p>Rate: @account.InterestRate% per year (@account.InterestType)</p>
+        <label>Years
+            <input type="number" min="1" @bind="years" />
+        </label>
+        <p>Interest for @SafeYears year(s): <b>@Fmt.Money(account.CalculateInterest(SafeYears))</b></p>
+        <p>Balance after @SafeYears year(s): <b>@Fmt.Money(account.Balance + account.CalculateInterest(SafeYears))</b></p>
+    </div>
+
+    <div class="card">
+        <h3>Deposit / Withdraw</h3>
+        <label>Amount (₹)
+            <input type="number" @bind="amount" />
+        </label>
+        <button @onclick="DoDeposit">Deposit</button>
+        <button @onclick="DoWithdraw">Withdraw</button>
+        @if (!string.IsNullOrEmpty(message))
+        {
+            <p class="@(isError ? "error" : "success")">@message</p>
+        }
+    </div>
+
+    <div class="card">
+        <h3>Account Policy</h3>
+        <p>@account.AccountPolicy()</p>
+    </div>
+
+    <p><a href="accounts">Back to accounts</a></p>
+}
+
+@code {
+    [Parameter] public string AccNo { get; set; }
+
+    private BankAccount account;
+    private int years = 1;
+    private double amount;
+    private string message = "";
+    private bool isError;
+
+    private int SafeYears => years < 1 ? 1 : years;
+
+    protected override void OnParametersSet()
+    {
+        account = Bank.Find(AccNo);
+    }
+
+    private void DoDeposit()
+    {
+        string err = account.Deposit(amount);
+        message = err ?? "Deposited " + Fmt.Money(amount) + " successfully.";
+        isError = err != null;
+    }
+
+    private void DoWithdraw()
+    {
+        string err = account.Withdraw(amount);
+        message = err ?? "Withdrew " + Fmt.Money(amount) + " successfully.";
+        isError = err != null;
+    }
+}

@@ -1,0 +1,28 @@
+@page "/"
+@rendermode InteractiveServer
+@inject BankService Bank
+
+<PageTitle>Dashboard</PageTitle>
+
+<h1>Banking Dashboard</h1>
+
+<div class="grid">
+    <div class="card stat">
+        <span>Total Accounts</span>
+        <strong>@Bank.GetAll().Count</strong>
+    </div>
+    <div class="card stat">
+        <span>Total Balance</span>
+        <strong>@Fmt.Money(Bank.TotalBalance)</strong>
+    </div>
+</div>
+
+<div class="card">
+    <h3>What you can do</h3>
+    <ul>
+        <li><a href="accounts">Accounts</a>: see every account with type and balance, and open full customer details</li>
+        <li><a href="create-account">Create Account</a>: open a Savings, Current or Fixed Deposit account</li>
+        <li><a href="interest">Interest</a>: calculate interest for any account and any number of years</li>
+        <li><a href="policy">Banking Policy</a>: general bank rules and rules for each account type</li>
+    </ul>
+</div>

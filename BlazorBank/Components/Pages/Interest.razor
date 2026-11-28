@@ -1,0 +1,69 @@
+@page "/interest"
+@rendermode InteractiveServer
+@inject BankService Bank
+
+<PageTitle>Interest</PageTitle>
+
+<h1>Interest Calculator</h1>
+
+@if (!Bank.GetAll().Any())
+{
+    <p>No accounts yet. <a href="create-account">Create an account</a> first.</p>
+}
+else
+{
+    <div class="card form">
+        <label>Account
+            <select @bind="selected">
+                @foreach (var a in Bank.GetAll())
+                {
+                    <option value="@a.AccountNumber">@a.AccountNumber - @a.Customer.Name (@a.AccountType)</option>
+                }
+            </select>
+        </label>
+        <label>Years
+            <input type="number" min="1" @bind="years" />
+        </label>
+    </div>
+
+    @if (acc != null)
+    {
+        <div class="card">
+            <p><b>Account type:</b> @acc.AccountType</p>
+            <p><b>Balance:</b> @Fmt.Money(acc.Balance)</p>
+            <p><b>Interest rate:</b> @acc.InterestRate% per year (@acc.InterestType)</p>
+            <p><b>Interest for @SafeYears year(s):</b> <span class="big">@Fmt.Money(acc.CalculateInterest(SafeYears))</span></p>
+        </div>
+
+        <h3>Year-wise interest</h3>
+        <table>
+            <thead>
+                <tr><th>Years</th><th>Interest</th><th>Balance with interest</th></tr>
+            </thead>
+            <tbody>
+                @for (int y = 1; y <= 5; y++)
+                {
+                    <tr>
+                        <td>@y</td>
+                        <td>@Fmt.Money(acc.CalculateInterest(y))</td>
+                        <td>@Fmt.Money(acc.Balance + acc.CalculateInterest(y))</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+
+@code {
+    private string selected;
+    private int years = 1;
+
+    private int SafeYears => years < 1 ? 1 : years;
+
+    private BankAccount acc => Bank.Find(selected) ?? Bank.GetAll().FirstOrDefault();
+
+    protected override void OnInitialized()
+    {
+        selected = Bank.GetAll().FirstOrDefault()?.AccountNumber;
+    }
+}

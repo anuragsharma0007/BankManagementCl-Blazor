@@ -1,0 +1,30 @@
+:root { --navy:#14304f; --blue:#1d5fa8; --bg:#f3f5f9; --line:#dde3ee; --muted:#5b6578; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: "Segoe UI", Arial, sans-serif; background:var(--bg); color:#1d2433; }
+.topbar { background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:12px 28px; }
+.brand { font-size:1.25rem; font-weight:700; display:flex; align-items:center; gap:10px; }
+.brand-mark { background:#fff; color:var(--navy); width:30px; height:30px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; }
+.nav { display:flex; flex-wrap:wrap; gap:6px; }
+.nav a { color:#c9dcf2; text-decoration:none; padding:8px 14px; border-radius:6px; }
+.nav a:hover { background:#24507f; }
+.nav a.active { background:#fff; color:var(--navy); font-weight:600; }
+.container { max-width:1000px; margin:0 auto; padding:26px 20px 50px; }
+h1 { margin-top:0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:16px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:16px; }
+.card h3 { margin-top:0; }
+.stat span { display:block; color:var(--muted); }
+.stat strong { font-size:1.7rem; }
+.big { font-size:1.3rem; font-weight:700; color:var(--navy); }
+table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+th, td { padding:10px 12px; text-align:left; border-bottom:1px solid #e8ecf3; }
+th { background:var(--navy); color:#fff; }
+label { display:block; margin-bottom:12px; font-weight:600; }
+input, select { display:block; margin-top:4px; padding:8px; width:100%; max-width:360px; border:1px solid #b9c3d6; border-radius:6px; font:inherit; }
+button { padding:9px 16px; margin:6px 8px 6px 0; border:0; border-radius:6px; background:var(--navy); color:#fff; cursor:pointer; font:inherit; }
+button:hover { background:#24507f; }
+.error { color:#b3261e; font-weight:600; }
+.success { color:#1b7a3b; font-weight:600; }
+.hint { color:var(--muted); font-size:.9rem; }
+.not-found { padding:40px; text-align:center; font-size:1.2rem; }
+a { color:var(--blue); }

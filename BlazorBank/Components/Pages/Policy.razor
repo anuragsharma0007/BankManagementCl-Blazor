@@ -1,0 +1,51 @@
+@page "/policy"
+@rendermode InteractiveServer
+
+<PageTitle>Banking Policy</PageTitle>
+
+<h1>Banking Policy</h1>
+
+<div class="card">
+    <h3>General rules of the bank</h3>
+    <ul>
+        @foreach (var rule in BankAccount.BankPolicy())
+        {
+            <li>@rule</li>
+        }
+    </ul>
+</div>
+
+<h3>Rules for each account type</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Account Type</th>
+            <th>Interest Rate</th>
+            <th>Interest Type</th>
+            <th>Minimum Balance</th>
+            <th>Policy</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in samples)
+        {
+            <tr>
+                <td>@s.AccountType</td>
+                <td>@s.InterestRate%</td>
+                <td>@s.InterestType</td>
+                <td>@Fmt.Money(s.MinimumBalance)</td>
+                <td>@s.AccountPolicy()</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    // Parent-type references holding child objects (only used to read the rules)
+    private List<BankAccount> samples = new()
+    {
+        new SavingsAccount("-", new Customer(), 0),
+        new CurrentAccount("-", new Customer(), 0),
+        new FixedDepositAccount("-", new Customer(), 0)
+    };
+}
